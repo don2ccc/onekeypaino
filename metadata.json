@@ -1,0 +1,6 @@
+{
+  "name": "键谱 · KeyNote",
+  "description": "极简磨砂玻璃五线谱识谱与电钢琴键盘记忆练习应用，支持实时 MIDI 连接、音名与键盘位置同步提示。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

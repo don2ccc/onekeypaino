@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Apple-inspired serene frosted glass material & atmospheric backdrop */
+.glass-canvas-light {
+  background:
+    radial-gradient(1100px 700px at 14% 8%, rgba(206, 224, 245, 0.55) 0%, rgba(206, 224, 245, 0) 60%),
+    radial-gradient(900px 640px at 86% 14%, rgba(232, 226, 214, 0.55) 0%, rgba(232, 226, 214, 0) 60%),
+    radial-gradient(1000px 680px at 52% 96%, rgba(214, 226, 236, 0.45) 0%, rgba(214, 226, 236, 0) 60%),
+    #F3F4F6;
+}
+
+.dark .glass-canvas-dark {
+  background:
+    radial-gradient(1050px 680px at 16% 10%, rgba(30, 58, 95, 0.34) 0%, rgba(12, 14, 18, 0) 62%),
+    radial-gradient(900px 620px at 84% 18%, rgba(46, 42, 56, 0.32) 0%, rgba(12, 14, 18, 0) 60%),
+    radial-gradient(1000px 660px at 50% 95%, rgba(24, 42, 58, 0.28) 0%, rgba(12, 14, 18, 0) 62%),
+    #0C0E12;
+}
+
+.frosted-panel {
+  backdrop-filter: blur(36px) saturate(165%);
+  -webkit-backdrop-filter: blur(36px) saturate(165%);
+}
+
+.frosted-popover {
+  backdrop-filter: blur(44px) saturate(180%);
+  -webkit-backdrop-filter: blur(44px) saturate(180%);
+}
+
+/* Custom subtle scrollbar for wide 88-key horizontal scroll if needed */
+.piano-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.piano-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.piano-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 125, 135, 0.25);
+  border-radius: 9999px;
+}
+.dark .piano-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
